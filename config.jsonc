@@ -1,0 +1,89 @@
+{
+    "layer": "top",
+    "position": "bottom",
+    "height": 26,
+    "spacing": 0,
+
+    "modules-left": [
+        "sway/workspaces",
+        "sway/mode",
+        "sway/scratchpad"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "tray",
+        "network",
+        "bluetooth",
+        "pulseaudio",
+        "battery",
+        "custom/power"
+    ],
+
+    // --- Left: Sway ---
+    "sway/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "format": "{name}"
+    },
+    "sway/mode": {
+        "format": "[{}]"
+    },
+    "sway/scratchpad": {
+        "format": "SCRATCH:{count}",
+        "show-empty": false
+    },
+
+    // --- Center: Time & Date ---
+    "clock": {
+        "interval": 1,
+        "format": "{:%a %Y-%m-%d %H:%M:%S}",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>"
+    },
+
+    // --- Right: System & Controls ---
+    "tray": {
+        "spacing": 8
+    },
+    "network": {
+        "interval": 5,
+        "format-wifi": "WIFI:{essid} ({signalStrength}%)",
+        "format-ethernet": "ETH:{ipaddr}",
+        "format-disconnected": "NET:OFF",
+        "tooltip-format": "{ifname}: {ipaddr}/{cidr} via {gwaddr}"
+    },
+    "bluetooth": {
+        "format": "BT:{status}",
+        "format-disabled": "BT:OFF",
+        "format-off": "BT:OFF",
+        "format-on": "BT:ON",
+        "format-connected": "BT:{device_alias}",
+        "format-connected-battery": "BT:{device_alias} ({device_battery_percentage}%)",
+        "tooltip-format-connected": "{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias} ({device_battery_percentage}%)",
+        "on-click": "blueman-manager"
+    },
+    "pulseaudio": {
+        "format": "VOL:{volume}%",
+        "format-muted": "VOL:MUTE",
+        "scroll-step": 5,
+        "on-click": "pavucontrol",
+        "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle"
+    },
+    "battery": {
+        "interval": 15,
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "BAT:{capacity}%",
+        "format-charging": "CHG:{capacity}%",
+        "format-plugged": "AC:{capacity}%"
+    },
+    "custom/power": {
+        "format": "[PWR]",
+        "tooltip": false,
+        "on-click": "wlogout"
+    }
+}

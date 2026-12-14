@@ -1,0 +1,121 @@
+* {
+border: none;
+border-radius: 0;
+font-family: monospace;
+font-size: 12px;
+min-height: 0;
+}
+
+window#waybar {
+    background-color: #161616;
+    color: #e0e0e0;
+    border-top: 1px solid #3a3a3a;
+}
+
+/* --- Left: Sway Workspaces & Modes --- */
+#workspaces button {
+padding: 0 10px;
+background-color: #161616;
+color: #888888;
+border-right: 1px solid #2a2a2a;
+}
+
+#workspaces button:hover {
+background-color: #242424;
+color: #ffffff;
+}
+
+#workspaces button.focused {
+background-color: #2b4c7e;
+color: #ffffff;
+font-weight: bold;
+}
+
+#workspaces button.urgent {
+background-color: #9e2a2b;
+color: #ffffff;
+}
+
+#mode {
+background-color: #b5651d;
+color: #ffffff;
+padding: 0 10px;
+font-weight: bold;
+border-right: 1px solid #2a2a2a;
+}
+
+#scratchpad {
+background-color: #2d2d2d;
+color: #cccccc;
+padding: 0 10px;
+border-right: 1px solid #2a2a2a;
+}
+
+/* --- Center: Clock --- */
+#clock {
+padding: 0 12px;
+font-weight: bold;
+color: #ffffff;
+}
+
+/* --- Right: Modules & Tray --- */
+#tray,
+#network,
+#bluetooth,
+#pulseaudio,
+#battery,
+#custom-power {
+padding: 0 10px;
+border-left: 1px solid #2a2a2a;
+}
+
+/* Hover states for interactive modules */
+#bluetooth:hover,
+#pulseaudio:hover,
+#custom-power:hover {
+background-color: #242424;
+}
+
+#custom-power {
+color: #ff6b6b;
+font-weight: bold;
+}
+
+#custom-power:hover {
+background-color: #9e2a2b;
+color: #ffffff;
+}
+
+/* --- Functional State Indicators --- */
+#pulseaudio.muted {
+color: #777777;
+}
+
+#bluetooth.disabled,
+#bluetooth.off {
+color: #777777;
+}
+
+#bluetooth.connected {
+color: #72b0f5;
+}
+
+#network.disconnected {
+background-color: #9e2a2b;
+color: #ffffff;
+}
+
+#battery.charging,
+#battery.plugged {
+color: #6bcb77;
+}
+
+#battery.warning:not(.charging) {
+background-color: #8a5a00;
+color: #ffffff;
+}
+
+#battery.critical:not(.charging) {
+background-color: #9e2a2b;
+color: #ffffff;
+}
